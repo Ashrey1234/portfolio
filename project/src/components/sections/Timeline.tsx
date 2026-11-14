@@ -1,4 +1,4 @@
-import { Briefcase, GraduationCap, HeartHandshake, type LucideIcon } from 'lucide-react';
+import { Briefcase, Code2, FolderKanban, GraduationCap, HeartHandshake, type LucideIcon } from 'lucide-react';
 import FadeIn from '@/components/ui/FadeIn';
 import type { TimelineEntry } from '@/data/portfolio';
 
@@ -6,6 +6,8 @@ const tagIcons: Record<string, LucideIcon> = {
   Work: Briefcase,
   Internship: GraduationCap,
   Volunteer: HeartHandshake,
+  'Academic Project': Code2,
+  'Project Experience': FolderKanban,
 };
 
 interface TimelineProps {

@@ -8,7 +8,7 @@ export default function Experience() {
     <Section
       id="experience"
       eyebrow="Experience"
-      title="Work, internships and volunteering"
+      title="Project experience"
       className="bg-neutral-900/30"
     >
       <div className="mx-auto max-w-3xl">

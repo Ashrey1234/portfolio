@@ -146,24 +146,21 @@ export const education: EducationDetails = {
 
 export const experience: TimelineEntry[] = [
   {
-    title: '[Job title]',
-    organization: '[Company name]',
-    period: '[Start month year] - [End month year]',
-    tag: 'Work',
-    details: ['[Describe your main responsibilities and what you delivered.]'],
+    title: 'Know Your Religion – Web Development Project',
+    organization: 'State University of Zanzibar (SUZA)',
+    period: '2024',
+    tag: 'Academic Project',
+    details: [
+      'Participated in developing a web-based project focused on providing educational information about religions and helping users learn about and understand different religious beliefs.',
+    ],
   },
   {
-    title: '[Internship role]',
-    organization: '[Organisation name]',
-    period: '[Start month year] - [End month year]',
-    tag: 'Internship',
-    details: ['[Describe the tools you used and the outcomes you contributed to.]'],
-  },
-  {
-    title: '[Volunteer role]',
-    organization: '[Organisation name]',
-    period: '[Start month year] - [End month year]',
-    tag: 'Volunteer',
-    details: ['[Describe the activity and the impact of your contribution.]'],
+    title: 'Research Permit Management System',
+    organization: 'Zanzibar Fisheries and Marine Resources Research Institute (ZAFIRI)',
+    period: '2025',
+    tag: 'Project Experience',
+    details: [
+      'Participated in developing a digital system designed to simplify research permit issuance and improve permit application and management processes.',
+    ],
   },
 ];
