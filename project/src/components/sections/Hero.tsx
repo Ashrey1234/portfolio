@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, Download, FolderKanban } from 'lucide-react';
+import { ArrowDown, Download } from 'lucide-react';
 import ButtonLink from '@/components/ui/Button';
 import { profile } from '@/data/profile';
 
@@ -39,10 +39,6 @@ export default function Hero() {
           </motion.p>
 
           <motion.div variants={item} className="mt-10 flex flex-col gap-4 sm:flex-row">
-            <ButtonLink href="#projects">
-              <FolderKanban className="h-4 w-4" />
-              View My Projects
-            </ButtonLink>
             <ButtonLink href={profile.cvUrl} download variant="secondary">
               <Download className="h-4 w-4" />
               Download CV

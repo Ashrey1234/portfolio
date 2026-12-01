@@ -2,6 +2,7 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { buttonClass } from '@/components/ui/buttonStyles';
 import {
+  FormspreeConfigurationError,
   submitContactMessage,
   validateContactMessage,
   type ContactMessageErrors,
@@ -19,12 +20,16 @@ export default function ContactForm() {
   const [values, setValues] = useState<ContactMessageInput>(emptyForm);
   const [errors, setErrors] = useState<ContactMessageErrors>({});
   const [status, setStatus] = useState<SubmitStatus>('idle');
+  const [submissionError, setSubmissionError] = useState('');
 
   const handleChange = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = event.target;
     setValues((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
-    if (status !== 'submitting') setStatus('idle');
+    if (status !== 'submitting') {
+      setStatus('idle');
+      setSubmissionError('');
+    }
   };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -43,12 +48,18 @@ export default function ContactForm() {
     if (Object.keys(validationErrors).length > 0) return;
 
     setStatus('submitting');
+    setSubmissionError('');
     try {
       await submitContactMessage(cleaned);
       setValues(emptyForm);
       setStatus('success');
     } catch (error) {
-      console.error('Contact form submission failed', error);
+      console.error('Formspree contact submission failed', error);
+      setSubmissionError(
+        error instanceof FormspreeConfigurationError
+          ? error.message
+          : 'We could not send your message. Please try again.',
+      );
       setStatus('error');
     }
   };
@@ -128,7 +139,7 @@ export default function ContactForm() {
         {status === 'error' && (
           <p role="alert" className="flex items-center gap-2 text-sm text-red-300">
             <AlertCircle className="h-4 w-4" />
-            Something went wrong. Please try again.
+            {submissionError}
           </p>
         )}
       </div>

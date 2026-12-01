@@ -21,16 +21,6 @@ export interface SkillGroup {
   skills: string[];
 }
 
-export interface Project {
-  title: string;
-  description: string;
-  imageUrl: string;
-  technologies: string[];
-  featured?: boolean;
-  githubUrl?: string;
-  liveUrl?: string;
-}
-
 export interface TimelineEntry {
   title: string;
   organization: string;
@@ -58,7 +48,6 @@ export interface EducationDetails {
 export const navLinks: NavLink[] = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
   { id: 'education', label: 'Education' },
   { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
@@ -94,34 +83,6 @@ export const skillGroups: SkillGroup[] = [
     title: 'Tools & Collaboration',
     icon: GitBranch,
     skills: ['Git', 'GitHub'],
-  },
-];
-
-export const projects: Project[] = [
-  {
-    title: 'Know Your Religion',
-    description:
-      'A web application designed to help people explore and understand different religions in a clear, accessible and user-friendly way.',
-    imageUrl:
-      'https://images.pexels.com/photos/6873767/pexels-photo-6873767.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'React.js'],
-    featured: true,
-  },
-  {
-    title: 'Project Placeholder One',
-    description:
-      'Describe what this project does, the problem it solves and the key features you built. Replace this text with your own project details.',
-    imageUrl:
-      'https://images.pexels.com/photos/986774/pexels-photo-986774.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    technologies: ['React.js', 'Django', 'PostgreSQL'],
-  },
-  {
-    title: 'Project Placeholder Two',
-    description:
-      'Summarise the goal of this project and the technologies used. Add a GitHub or live demo link once it is ready to share.',
-    imageUrl:
-      'https://images.pexels.com/photos/9858906/pexels-photo-9858906.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
-    technologies: ['React Native', 'Python'],
   },
 ];
 

@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#0a0a0a"/>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="#a855f7" stroke-width="2"/>
-  <polyline points="22,20 10,32 22,44" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <polyline points="42,20 54,32 42,44" fill="none" stroke="#a855f7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="36" y1="17" x2="28" y2="47" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+  <rect width="64" height="64" rx="14" fill="#111827"/>
+  <path
+    d="M12 46 22.5 18 33 46M38 18v28m0-14 13-14m-13 14 13 14"
+    fill="none"
+    stroke="#fff"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="5"
+  />
+  <path d="M17 35h11" fill="none" stroke="#62d6c5" stroke-linecap="round" stroke-width="4"/>
 </svg>

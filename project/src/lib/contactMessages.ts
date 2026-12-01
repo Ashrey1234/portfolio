@@ -1,5 +1,3 @@
-import emailjs from '@emailjs/browser';
-
 export interface ContactMessageInput {
   name: string;
   email: string;
@@ -10,41 +8,35 @@ export interface ContactMessageInput {
 export type ContactMessageErrors = Partial<Record<keyof ContactMessageInput, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const recipientEmail = 'ashurasalkhamis@gmail.com';
+const configuredFormspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
 
-const emailJsConfig = {
-  serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID,
-  templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
-};
+export class FormspreeConfigurationError extends Error {
+  constructor() {
+    super(
+      'Formspree is not configured. Set VITE_FORMSPREE_ENDPOINT in the project root .env file to your Formspree form endpoint, then restart the Vite dev server.',
+    );
+    this.name = 'FormspreeConfigurationError';
+  }
+}
 
-const emailJsTemplateParams = (input: ContactMessageInput) => ({
-  from_name: input.name,
-  from_email: input.email,
-  subject: input.subject,
-  message: input.message,
-  to_email: recipientEmail,
-});
-
-function getEmailJsConfig() {
-  const config = {
-    serviceId: emailJsConfig.serviceId?.trim(),
-    templateId: emailJsConfig.templateId?.trim(),
-    publicKey: emailJsConfig.publicKey?.trim(),
-  };
-  const missingConfig = Object.entries(config)
-    .filter(([, value]) => !value)
-    .map(([key]) => key);
-
-  if (missingConfig.length > 0) {
-    throw new Error(`EmailJS is not configured. Missing: ${missingConfig.join(', ')}`);
+function getFormspreeEndpoint() {
+  const endpoint = configuredFormspreeEndpoint?.trim();
+  if (!endpoint) {
+    throw new FormspreeConfigurationError();
   }
 
-  return config as {
-    serviceId: string;
-    templateId: string;
-    publicKey: string;
-  };
+  let url: URL;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    throw new FormspreeConfigurationError();
+  }
+
+  if (url.origin !== 'https://formspree.io' || !url.pathname.startsWith('/f/')) {
+    throw new FormspreeConfigurationError();
+  }
+
+  return endpoint;
 }
 
 export function validateContactMessage(input: ContactMessageInput): ContactMessageErrors {
@@ -68,19 +60,19 @@ export function validateContactMessage(input: ContactMessageInput): ContactMessa
 }
 
 export async function submitContactMessage(input: ContactMessageInput): Promise<void> {
-  const config = getEmailJsConfig();
+  const formData = new FormData();
+  formData.set('name', input.name);
+  formData.set('email', input.email);
+  formData.set('subject', input.subject);
+  formData.set('message', input.message);
 
-  try {
-    await emailjs.send(config.serviceId, config.templateId, emailJsTemplateParams(input), {
-      publicKey: config.publicKey,
-    });
-  } catch (error) {
-    const emailJsError = error as { status?: number; text?: string; message?: string };
-    console.error('EmailJS contact submission failed', {
-      status: emailJsError.status,
-      text: emailJsError.text,
-      message: emailJsError.message,
-    });
-    throw error;
+  const response = await fetch(getFormspreeEndpoint(), {
+    method: 'POST',
+    headers: { Accept: 'application/json' },
+    body: formData,
+  });
+
+  if (!response.ok) {
+    throw new Error(`Formspree submission failed with status ${response.status}.`);
   }
 }

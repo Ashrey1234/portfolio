@@ -7,7 +7,7 @@ import { profile } from '@/data/profile';
 
 const contactItems = [
   { label: 'Email', value: profile.email, href: `mailto:${profile.email}`, icon: Mail },
-  { label: 'GitHub', value: 'View My GitHub Projects', href: profile.github, icon: Github },
+  { label: 'GitHub', value: 'View My GitHub', href: profile.github, icon: Github },
   {
     label: 'LinkedIn',
     value: 'Ashura (Ashrey) Khamis',
