@@ -2,7 +2,6 @@ import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react';
 import { useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { buttonClass } from '@/components/ui/buttonStyles';
 import {
-  FormspreeConfigurationError,
   submitContactMessage,
   validateContactMessage,
   type ContactMessageErrors,
@@ -55,11 +54,7 @@ export default function ContactForm() {
       setStatus('success');
     } catch (error) {
       console.error('Formspree contact submission failed', error);
-      setSubmissionError(
-        error instanceof FormspreeConfigurationError
-          ? error.message
-          : 'We could not send your message. Please try again.',
-      );
+      setSubmissionError('We could not send your message. Please try again.');
       setStatus('error');
     }
   };
@@ -75,11 +70,15 @@ export default function ContactForm() {
             id="name"
             name="name"
             type="text"
+            required
+            maxLength={100}
             autoComplete="name"
             value={values.name}
             onChange={handleChange}
             placeholder="Your full name"
             className={fieldClass('name')}
+            aria-invalid={Boolean(errors.name)}
+            aria-describedby={errors.name ? 'name-error' : undefined}
           />
         </Field>
         <Field label="Email" error={errors.email} htmlFor="email">
@@ -87,11 +86,15 @@ export default function ContactForm() {
             id="email"
             name="email"
             type="email"
+            required
+            maxLength={254}
             autoComplete="email"
             value={values.email}
             onChange={handleChange}
             placeholder="you@example.com"
             className={fieldClass('email')}
+            aria-invalid={Boolean(errors.email)}
+            aria-describedby={errors.email ? 'email-error' : undefined}
           />
         </Field>
       </div>
@@ -101,10 +104,14 @@ export default function ContactForm() {
           id="subject"
           name="subject"
           type="text"
+          required
+          maxLength={150}
           value={values.subject}
           onChange={handleChange}
           placeholder="What would you like to discuss?"
           className={fieldClass('subject')}
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? 'subject-error' : undefined}
         />
       </Field>
 
@@ -113,10 +120,14 @@ export default function ContactForm() {
           id="message"
           name="message"
           rows={6}
+          required
+          maxLength={5000}
           value={values.message}
           onChange={handleChange}
           placeholder="Tell me a little about your idea or opportunity."
           className={`${fieldClass('message')} resize-y`}
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={errors.message ? 'message-error' : undefined}
         />
       </Field>
 
@@ -161,7 +172,11 @@ function Field({ label, htmlFor, error, children }: FieldProps) {
         {label}
       </label>
       {children}
-      {error && <p className="mt-2 text-sm text-red-300">{error}</p>}
+      {error && (
+        <p id={`${htmlFor}-error`} className="mt-2 text-sm text-red-300">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

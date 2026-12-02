@@ -8,36 +8,7 @@ export interface ContactMessageInput {
 export type ContactMessageErrors = Partial<Record<keyof ContactMessageInput, string>>;
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const configuredFormspreeEndpoint = import.meta.env.VITE_FORMSPREE_ENDPOINT;
-
-export class FormspreeConfigurationError extends Error {
-  constructor() {
-    super(
-      'Formspree is not configured. Set VITE_FORMSPREE_ENDPOINT in the project root .env file to your Formspree form endpoint, then restart the Vite dev server.',
-    );
-    this.name = 'FormspreeConfigurationError';
-  }
-}
-
-function getFormspreeEndpoint() {
-  const endpoint = configuredFormspreeEndpoint?.trim();
-  if (!endpoint) {
-    throw new FormspreeConfigurationError();
-  }
-
-  let url: URL;
-  try {
-    url = new URL(endpoint);
-  } catch {
-    throw new FormspreeConfigurationError();
-  }
-
-  if (url.origin !== 'https://formspree.io' || !url.pathname.startsWith('/f/')) {
-    throw new FormspreeConfigurationError();
-  }
-
-  return endpoint;
-}
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xbgovkjd';
 
 export function validateContactMessage(input: ContactMessageInput): ContactMessageErrors {
   const errors: ContactMessageErrors = {};
@@ -66,7 +37,7 @@ export async function submitContactMessage(input: ContactMessageInput): Promise<
   formData.set('subject', input.subject);
   formData.set('message', input.message);
 
-  const response = await fetch(getFormspreeEndpoint(), {
+  const response = await fetch(FORMSPREE_ENDPOINT, {
     method: 'POST',
     headers: { Accept: 'application/json' },
     body: formData,
